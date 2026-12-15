@@ -1,1 +1,43 @@
 
+
+backend:
+  name: git-gateway
+  branch: main
+
+locale: 'cs'
+
+media_folder: 'uploads'
+public_folder: '/uploads'
+
+site_url: 'https://citroen-racing-team.netlify.app'
+display_url: 'https://citroen-racing-team.netlify.app'
+
+collections:
+  - name: 'obsah'
+    label: 'Obsah webu'
+    files:
+      - name: 'obsah'
+        label: 'Aktuality, fotografie a videa'
+        file: 'site.json'
+        format: 'json'
+        fields:
+          - label: 'Aktuality'
+            name: 'news'
+            widget: 'list'
+            fields:
+              - { label: 'Nadpis', name: 'title', widget: 'string' }
+              - { label: 'Datum', name: 'date', widget: 'string', required: false }
+              - { label: 'Text', name: 'body', widget: 'text' }
+          - label: 'Fotogalerie'
+            name: 'gallery'
+            widget: 'list'
+            fields:
+              - { label: 'Fotografie', name: 'image', widget: 'image' }
+              - { label: 'Popisek', name: 'caption', widget: 'string', required: false }
+          - label: 'Videa'
+            name: 'videos'
+            widget: 'list'
+            fields:
+              - { label: 'Název', name: 'title', widget: 'string' }
+              - { label: 'Odkaz na video (YouTube apod.)', name: 'url', widget: 'string' }
+              - { label: 'Popisek', name: 'caption', widget: 'text', required: false }
